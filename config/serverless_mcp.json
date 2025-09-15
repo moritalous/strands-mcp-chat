@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "aws-knowledge": {
+      "url": "https://knowledge-mcp.global.api.aws",
+      "disabled": false
+    },
+    "aws-serverless": {
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-serverless-mcp-server@latest",
+        "--allow-write",
+        "--allow-sensitive-data-access"
+      ],
+      "env": {
+        "AWS_PROFILE": "ReadOnlyAccess"
+      },
+      "disabled": false
+    },
+    "aws-diagram": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "--interactive",
+        "--env",
+        "FASTMCP_LOG_LEVEL=ERROR",
+        "public.ecr.aws/awslabs-mcp/awslabs/aws-diagram-mcp-server:latest"
+      ],
+      "env": {
+        "AWS_PROFILE": "ReadOnlyAccess"
+      },
+      "disabled": false
+    }
+  }
+}

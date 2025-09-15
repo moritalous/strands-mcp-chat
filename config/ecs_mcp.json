@@ -1,27 +1,30 @@
 {
-    "mcpServers": {
-        "aws-knowledge": {
-            "url": "https://knowledge-mcp.global.api.aws"
-        },
-        "awslabs.ecs-mcp-server": {
-            "command": "uvx",
-            "args": [
-                "--from",
-                "awslabs.ecs-mcp-server@latest",
-                "ecs-mcp-server"
-            ],
-            "env": {
-                "AWS_PROFILE": "mcp-book",
-                "FASTMCP_LOG_LEVEL": "ERROR"
-            }
-        },
-        "filesystem": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@modelcontextprotocol/server-filesystem",
-                "."
-            ]
-        }
+  "mcpServers": {
+    "aws-knowledge": {
+      "url": "https://knowledge-mcp.global.api.aws",
+      "disabled": false
+    },
+    "awslabs.ecs-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "awslabs.ecs-mcp-server@latest",
+        "ecs-mcp-server"
+      ],
+      "env": {
+        "AWS_PROFILE": "mcp-book",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "."
+      ],
+      "disabled": false
     }
+  }
 }

@@ -32,6 +32,9 @@ def mcp_clients(mcp_config: str) -> list[MCPClient]:
 
     clients: list[MCPClient] = []
     for _, config in mcp_json.get("mcpServers").items():
+        if config.get("disabled", False):
+            continue
+
         if "url" in config:
             clients.append(
                 MCPClient(
@@ -81,6 +84,21 @@ async def main():
     with st.sidebar:
         model = st.selectbox("モデルを選択してください", models.keys())
         mcp_config = st.selectbox("mcp.json", mcp_json)
+
+        with open(f"config/{mcp_config}", mode="rt") as f:
+            mcp_servers = json.load(f)
+
+        def server_disabled(name, disabled):
+            mcp_servers["mcpServers"][name]["disabled"] = disabled
+
+            with open(f"config/{mcp_config}", mode="wt") as f:
+                json.dump(mcp_servers, f, indent=2, ensure_ascii=False)
+
+        for name, config in mcp_servers["mcpServers"].items():
+            disabled = config.get("disabled", False)
+            st.checkbox(
+                name, not disabled, on_change=server_disabled, args=(name, not disabled)
+            )
 
     if "messages" not in st.session_state:
         st.session_state.messages = []

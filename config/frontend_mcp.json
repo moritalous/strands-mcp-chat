@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "frontend": {
+      "command": "uvx",
+      "args": [
+        "awslabs.frontend-mcp-server@latest"
+      ],
+      "env": {
+        "AWS_PROFILE": "ReadOnlyAccess",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false
+    }
+  }
+}
