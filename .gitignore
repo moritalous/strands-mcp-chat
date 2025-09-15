@@ -10,4 +10,3 @@ wheels/
 .venv
 
 chat_history/*.yaml
-config/*_mcp.json

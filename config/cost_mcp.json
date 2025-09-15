@@ -1,0 +1,58 @@
+{
+    "mcpServers": {
+        "awslabs.aws-documentation-mcp-server": {
+            "command": "uvx",
+            "args": [
+                "awslabs.aws-documentation-mcp-server@latest"
+            ],
+            "env": {
+                "FASTMCP_LOG_LEVEL": "ERROR",
+                "AWS_DOCUMENTATION_PARTITION": "aws"
+            }
+        },
+        "awslabs.aws-pricing-mcp-server": {
+            "command": "uvx",
+            "args": [
+                "awslabs.aws-pricing-mcp-server@latest"
+            ],
+            "env": {
+                "FASTMCP_LOG_LEVEL": "ERROR",
+                "AWS_PROFILE": "mcp-book",
+                "AWS_REGION": "ap-northeast-1"
+            }
+        },
+        "awslabs.cost-explorer-mcp-server": {
+            "command": "uvx",
+            "args": [
+                "awslabs.cost-explorer-mcp-server@latest"
+            ],
+            "env": {
+                "FASTMCP_LOG_LEVEL": "ERROR",
+                "AWS_PROFILE": "mcp-book",
+                "AWS_REGION": "ap-northeast-1"
+            }
+        },
+        "awslabs.billing-cost-management-mcp-server": {
+            "command": "uvx",
+            "args": [
+                "awslabs.billing-cost-management-mcp-server@latest"
+            ],
+            "env": {
+                "FASTMCP_LOG_LEVEL": "ERROR",
+                "AWS_PROFILE": "mcp-book",
+                "AWS_REGION": "ap-northeast-1"
+            }
+        },
+        "awslabs.cloudtrail-mcp-server": {
+            "command": "uvx",
+            "args": [
+                "awslabs.cloudtrail-mcp-server@latest"
+            ],
+            "env": {
+                "FASTMCP_LOG_LEVEL": "ERROR",
+                "AWS_PROFILE": "mcp-book",
+                "AWS_REGION": "ap-northeast-1"
+            }
+        }
+    }
+}
