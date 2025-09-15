@@ -1,0 +1,10 @@
+{
+    "gpt-oss-120b (オレゴン)": {
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "region_name": "us-west-2"
+    },
+    "Claude Sonnet 4 (グローバル)": {
+        "model_id": "global.anthropic.claude-sonnet-4-20250514-v1:0",
+        "region_name": "ap-northeast-1"
+    }
+}
