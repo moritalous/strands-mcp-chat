@@ -1,10 +1,32 @@
 {
     "gpt-oss-120b (オレゴン)": {
         "model_id": "openai.gpt-oss-120b-1:0",
-        "region_name": "us-west-2"
+        "region_name": "us-west-2",
+        "max_tokens": 128000,
+        "cache": false
+    },
+    "gpt-oss-20b (オレゴン)": {
+        "model_id": "openai.gpt-oss-20b-1:0",
+        "region_name": "us-west-2",
+        "max_tokens": 128000,
+        "cache": false
+    },
+    "Amazon Nova Lite（東京）": {
+        "model_id": "apac.amazon.nova-lite-v1:0",
+        "region_name": "ap-northeast-1",
+        "max_tokens": 10000,
+        "cache": true
+    },
+    "Amazon Nova Pro（東京）": {
+        "model_id": "apac.amazon.nova-pro-v1:0",
+        "region_name": "ap-northeast-1",
+        "max_tokens": 10000,
+        "cache": true
     },
     "Claude Sonnet 4 (グローバル)": {
         "model_id": "global.anthropic.claude-sonnet-4-20250514-v1:0",
-        "region_name": "ap-northeast-1"
+        "region_name": "ap-northeast-1",
+        "max_tokens": 65536,
+        "cache": true
     }
 }

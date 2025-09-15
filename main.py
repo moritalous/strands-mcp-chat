@@ -27,7 +27,7 @@ mcp_json = filter(lambda x: x.endswith("mcp.json"), os.listdir("config"))
 
 
 def mcp_clients(mcp_config: str) -> list[MCPClient]:
-    with open(mcp_config, mode="rt") as f:
+    with open(f"config/{mcp_config}", mode="rt") as f:
         mcp_json = json.load(f)
 
     clients: list[MCPClient] = []
@@ -101,13 +101,13 @@ async def main():
             agent = Agent(
                 model=BedrockModel(
                     model_id=models[model]["model_id"],
-                    # region_name=models[model]["region_name"],
                     boto_session=boto3.Session(
                         profile_name="mcp-book",
                         region_name=models[model]["region_name"],
                     ),
-                    max_tokens=128_000,
+                    max_tokens=models[model]["max_tokens"],
                 ),
+                system_prompt="日本語で回答してください。",
                 messages=st.session_state.messages,
                 tools=tools,
                 callback_handler=None,
@@ -115,23 +115,21 @@ async def main():
 
             user_message: Message = {
                 "role": "user",
-                "content": [
-                    {"text": prompt},
-                    # {
-                    #     "cachePoint": {"type": "default"},
-                    # },
-                ],
+                "content": [{"text": prompt}],
             }
+
+            if models[model]["cache"]:
+                user_message["content"].append({"cachePoint": {"type": "default"}})
 
             async for event in agent.stream_async([user_message]):
                 if "message" in event:
                     write_message(event["message"])
 
             # cachePointを削除
-            # for message in st.session_state.messages:
-            #     message["content"] = [
-            #         item for item in message["content"] if "cachePoint" not in item
-            #     ]
+            for message in st.session_state.messages:
+                message["content"] = [
+                    item for item in message["content"] if "cachePoint" not in item
+                ]
 
             with open(
                 f"chat_history/{st.session_state.session_id}.yaml",
